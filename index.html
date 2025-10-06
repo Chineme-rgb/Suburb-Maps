@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Suburb Maps</title>
+  <script src="https://cdn.amcharts.com/lib/4/core.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/maps.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/worldLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/canadaLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/usaLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/mexicoLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/brazilLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/argentinaLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/nigeriaLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/egyptLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/japanLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/greenlandLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/chinaLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/indiaLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/australiaLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/ukLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/franceLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/germanyLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/russiaLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/kenyaLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/southAfricaLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/maldivesLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/4/geodata/sloveniaLow.js"></script>
+  <script src="https://www.amcharts.com/lib/4/geodata/region/canada/onLow.js"></script>
+
+
+
+
+
+
+
+
+
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="chartdiv"></div>
+  <div id="sidebar">
+    <h3>Rename a Country</h3>
+    <label for="country">Country Code:</label>
+    <input id="country" type="text" placeholder="e.g. CA">
+    <label for="newName">New Name:</label>
+    <input id="newName" type="text" placeholder="e.g. Suburb HQ">
+    <button onclick="renameCountry()">Rename</button>
+
+    <a href="signin.html" class="signin-button">🔐 Sign In</a>
+    <div id="countryOfTheDay" class="daily-country-box">
+    </div>
+  </div>
+  <a href="about.html">
+    <button id="about" style="color: #0087ee">About</button>
+  </a>
+  </div>
+  <noscript>
+    <p>Suburb Maps requires JavaScript to display interactive onboarding modules. Please enable JavaScript to continue.</p>
+  </noscript>
+
+  <script>
+        am4core.ready(function() {
+      // Create map chart
+      var chart = am4core.create("chartdiv", am4maps.MapChart);
+      chart.geodata = am4geodata_worldLow;
+      chart.geodata = am4geodata_canadaLow;
+      chart.geodata = am4geodata_usaLow;
+      chart.projection = new am4maps.projections.Miller();
+
+      // Canada provinces
+      var canadaSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      canadaSeries.geodata = am4geodata_canadaLow;
+      canadaSeries.useGeodata = true;
+
+      // U.S. states
+      var usaSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      usaSeries.geodata = am4geodata_usaLow;
+      usaSeries.useGeodata = true;
+
+      // Mexico states
+      var mexicoSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      mexicoSeries.geodata = am4geodata_mexicoLow;
+      mexicoSeries.useGeodata = true;
+
+      // Brazil states
+      var brazilSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      brazilSeries.geodata = am4geodata_brazilLow;
+      brazilSeries.useGeodata = true;
+
+      // Argentina states
+      var argentinaSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      argentinaSeries.geodata = am4geodata_argentinaLow;
+      argentinaSeries.useGeodata = true;
+
+      // Nigeria states
+      var nigeriaSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      nigeriaSeries.geodata = am4geodata_nigeriaLow;
+      nigeriaSeries.useGeodata = true;
+
+      var argentinaTemplate = argentinaSeries.mapPolygons.template;
+      argentinaTemplate.tooltipText = "{name}";
+      argentinaTemplate.fill = am4core.color("#87CEFA"); // Light blue for Argentina
+
+
+      var brazilTemplate = brazilSeries.mapPolygons.template;
+      brazilTemplate.tooltipText = "{name}";
+      brazilTemplate.fill = am4core.color("#FFD700"); // Gold for Brazil
+
+      var nigeriaTemplate = nigeriaSeries.mapPolygons.template;
+      nigeriaTemplate.tooltipText = "{name}";
+      nigeriaTemplate.fill = am4core.color("#FF6680"); // Pink for Nigeria
+
+      // Egypt governorates
+      var egyptSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      egyptSeries.geodata = am4geodata_egyptLow;
+      egyptSeries.useGeodata = true;
+
+      var egyptTemplate = egyptSeries.mapPolygons.template;
+      egyptTemplate.tooltipText = "{name}";
+      egyptTemplate.fill = am4core.color("#F4A460"); // Sandy gold for Egypt
+
+      // Japan prefectures
+      var japanSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      japanSeries.geodata = am4geodata_japanLow;
+      japanSeries.useGeodata = true;
+
+      var japanTemplate = japanSeries.mapPolygons.template;
+      japanTemplate.tooltipText = "{name}";
+      japanTemplate.fill = am4core.color("#FF69B4"); // Sakura pink for Japan
+
+      // Greenland municipalities
+      var greenlandSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      greenlandSeries.geodata = am4geodata_greenlandLow;
+      greenlandSeries.useGeodata = true;
+
+      var greenlandTemplate = greenlandSeries.mapPolygons.template;
+      greenlandTemplate.tooltipText = "{name}";
+      greenlandTemplate.fill = am4core.color("#ADD8E6"); // Ice blue for Greenland
+
+      // China divisions
+      var chinaSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      chinaSeries.geodata = am4geodata_chinaLow;
+      chinaSeries.useGeodata = true;
+
+      var chinaTemplate = chinaSeries.mapPolygons.template;
+      chinaTemplate.tooltipText = "{name}";
+      chinaTemplate.fill = am4core.color("#DC143C"); // Crimson for China
+
+      // India states
+      var indiaSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      indiaSeries.geodata = am4geodata_indiaLow;
+      indiaSeries.useGeodata = true;
+
+      var indiaTemplate = indiaSeries.mapPolygons.template;
+      indiaTemplate.tooltipText = "{name}";
+      indiaTemplate.fill = am4core.color("#FF8C00"); // Saffron orange for India
+
+      // Australia states
+      var australiaSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      australiaSeries.geodata = am4geodata_australiaLow;
+      australiaSeries.useGeodata = true;
+
+      var australiaTemplate = australiaSeries.mapPolygons.template;
+      australiaTemplate.tooltipText = "{name}";
+      australiaTemplate.fill = am4core.color("#00BFFF"); // Bright blue for Australia
+
+      // UK countries
+      var ukSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      ukSeries.geodata = am4geodata_ukLow;
+      ukSeries.useGeodata = true;
+
+      ukSeries.mapPolygons.template.tooltipText = "{name}";
+      ukSeries.mapPolygons.template.fill = am4core.color("#DCDCDC");
+      ukSeries.mapPolygons.template.stroke = am4core.color("#000000");
+      ukSeries.mapPolygons.template.strokeWidth = 0.5;
+
+      // French regions
+      var franceSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      franceSeries.geodata = am4geodata_franceLow;
+       franceSeries.useGeodata = true;
+
+      franceSeries.mapPolygons.template.tooltipText = "{name}";
+      franceSeries.mapPolygons.template.fill = am4core.color("#F5DEB3");
+      franceSeries.mapPolygons.template.stroke = am4core.color("#000000");
+      franceSeries.mapPolygons.template.strokeWidth = 0.5;
+
+      // German bundeslander
+      var germanySeries = chart.series.push(new am4maps.MapPolygonSeries());
+      germanySeries.geodata = am4geodata_germanyLow;
+      germanySeries.useGeodata = true;
+
+      germanySeries.mapPolygons.template.tooltipText = "{name}";
+      germanySeries.mapPolygons.template.fill = am4core.color("#F0E68C");
+      germanySeries.mapPolygons.template.stroke = am4core.color("#000000");
+      germanySeries.mapPolygons.template.strokeWidth = 0.5;
+
+      // Russian federal subjects
+      var russiaSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      russiaSeries.geodata = am4geodata_russiaLow;
+      russiaSeries.useGeodata = true;
+
+      russiaSeries.mapPolygons.template.tooltipText = "{name}";
+      russiaSeries.mapPolygons.template.fill = am4core.color("#ADD8E6");
+      russiaSeries.mapPolygons.template.stroke = am4core.color("#000000");
+      russiaSeries.mapPolygons.template.strokeWidth = 0.5;
+
+      // Kenyan counties
+      var kenyaSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      kenyaSeries.geodata = am4geodata_kenyaLow;
+      kenyaSeries.useGeodata = true;
+
+      kenyaSeries.mapPolygons.template.tooltipText = "{name}";
+      kenyaSeries.mapPolygons.template.fill = am4core.color("#FFDAB9");
+      kenyaSeries.mapPolygons.template.stroke = am4core.color("#000000");
+      kenyaSeries.mapPolygons.template.strokeWidth = 0.5;
+
+      // South African provinces
+      var southAfricaSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      southAfricaSeries.geodata = am4geodata_southAfricaLow;
+      southAfricaSeries.useGeodata = true;
+
+      southAfricaSeries.mapPolygons.template.tooltipText = "{name}";
+      southAfricaSeries.mapPolygons.template.fill = am4core.color("#98FB98");
+      southAfricaSeries.mapPolygons.template.stroke = am4core.color("#000000");
+      southAfricaSeries.mapPolygons.template.strokeWidth = 0.5;
+
+      // Maldives atolls
+      var maldivesSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      maldivesSeries.geodata = am4geodata_maldivesLow;
+      maldivesSeries.useGeodata = true;
+
+      maldivesSeries.mapPolygons.template.tooltipText = "{name}";
+      maldivesSeries.mapPolygons.template.fill = am4core.color("#E0FFFF");
+      maldivesSeries.mapPolygons.template.stroke = am4core.color("#000000")
+      maldivesSeries.mapPolygons.template.strokewidth = 0.5;
+
+      // Slovenian municipalities
+      var sloveniaSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      sloveniaSeries.geodata = am4geodata_sloveniaLow;
+      sloveniaSeries.useGeodata = true;
+
+      sloveniaSeries.mapPolygons.template.tooltipText = "{name}";
+      sloveniasouthAfricaSeries.mapPolygons.template.fill = am4core.color("#98FB98");
+      sloveniaSeries.mapPolygons.template.stroke = am4core.color("#000000");
+      sloveniaSeries.mapPolygons.template.strokeWidth = 0.5;
+
+      // Ontario divisions
+      var ontarioSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      ontarioSeries.geodataSource.url = "region/canada/onLow.js";
+      ontarioSeries.useGeodata = true;
+
+      ontarioSeries.mapPolygons.template.tooltipText = "{name}";
+      ontarioSeries.mapPolygons.template.fill = am4core.color("#B0E0E6");
+      ontarioSeries.mapPolygons.template.stroke = am4core.color("#000000");
+      ontarioSeries.mapPolygons.template.strokeWidth = 0.5;
+
+      
+      document.addEventListener("DOMContentLoaded", function () {
+        const onboardedCountries = [
+          { id: "CA", name: "Canada", metaphor: "Mirror Provinces", loader: "am4geodata_canadaLow" },
+          { id: "US", name: "United States", metaphor: "Launch Grid", loader: "am4geodata_usaLow" },
+          { id: "MX", name: "Mexico", metaphor: "Remix States", loader: "am4geodata_mexicoLow" },
+          { id: "GL", name: "Greenland", metaphor: "Arctic Sovereignty", loader: "am4geodata_greenlandLow" },
+          { id: "AR", name: "Argentina", metaphor: "Glacial Sovereignty", loader: "am4geodata_argentinaLow" },
+          { id: "BR", name: "Brazil", metaphor: "Rainforest Logic", loader: "am4geodata_brazilLow" },
+          { id: "ZA", name: "South Africa", metaphor: "Remix Ridge", loader: "am4geodata_southAfricaLow" },
+          { id: "KE", name: "Kenya", metaphor: "Highland Remix", loader: "am4geodata_kenyaLow" },
+          { id: "NG", name: "Nigeria", metaphor: "Remix Roots", loader: "am4geodata_nigeriaLow" },
+          { id: "EG", name: "Egypt", metaphor: "Territory Legacy", loader: "am4geodata_egyptLow" },
+          { id: "CN", name: "China", metaphor: "Mandate of Mastery", loader: "am4geodata_chinaLow" },
+          { id: "IN", name: "India", metaphor: "Union Grid", loader: "am4geodata_indiaLow" },
+          { id: "MV", name: "Maldives", metaphor: "Island Sovereignty", loader: "custom" },
+          { id: "JP", name: "Japan", metaphor: "Island Logic", loader: "am4geodata_japanLow" },
+          { id: "AU", name: "Australia", metaphor: "Outback Ice Core", loader: "am4geodata_australiaLow" },
+          { id: "RU", name: "Russia", metaphor: "Frozen Federation", loader: "am4geodata_russiaLow" },
+          { id: "GB", name: "United Kingdom", metaphor: "Crown Remix", loader: "am4geodata_ukLow" },
+          { id: "FR", name: "France", metaphor: "Territory Vines", loader: "am4geodata_franceLow" },
+          { id: "DE", name: "Germany", metaphor: "Autobahn Grid", loader: "am4geodata_germanyLow" },
+          { id: "SI", name: "Slovenia", metaphor: "Alpine Gateway", loader: "am4geodata_sloveniaLow" }
+        ];
+
+        const todayIndex = new Date().getDate() % onboardedCountries.length;
+        const featured = onboardedCountries[todayIndex];
+
+        const container = document.getElementById("countryOfTheDay");
+        if (container) {
+          container.innerHTML = `
+            <h2>🌍 Country of the Day</h2>
+            <p><strong>${featured.name}</strong><br>Metaphor: ${featured.metaphor}</p>
+            <a href="onboard.html?country=${featured.id}">Explore ${featured.name}</a>
+          `;
+        } else {
+          console.warn("⚠️ countryOfTheDay container not found in DOM.");
+        }
+      });
+
+
+
+
+
+
+
+
+
+      
+
+
+
+      function setProjection(projectionType) {
+        chart.projection = new am4maps.projections[projectionType]();
+      }
+
+      // Create buttons
+      createButton("Mercator", "Mercator");
+      createButton("Miller", "Miller");
+      createButton("Orthographic", "Orthographic");
+
+      function createButton(label, type) {
+        let button = document.createElement("button");
+        button.innerText = label;
+        button.onclick = function () {
+          setProjection(type);
+        };
+        document.body.appendChild(button);
+      }
+
+
+
+
+
+
+
+
+      var imageSeries = chart.series.push(new am4maps.MapImageSeries());
+      var imageTemplate = imageSeries.mapImages.template;
+
+      imageTemplate.propertyFields.latitude = "latitude";
+      imageTemplate.propertyFields.longitude = "longitude";
+      imageTemplate.tooltipText = "{title}";
+
+      var circle = imageTemplate.createChild(am4core.Circle);
+      circle.radius = 6;
+      circle.fill = am4core.color("#FF0000");
+      circle.stroke = am4core.color("#FFFFFF");
+      circle.strokeWidth = 2;
+
+      imageSeries.data = [
+        { title: "Hamilton", latitude: 43.2557, longitude: -79.8711 },
+        { title: "Toronto", latitude: 43.65107, longitude: -79.347015 },
+        { title: "Stoney Creek", latitude: 43.2179, longitude: -79.7663 },
+        { title: "New York", latitude: 40.7128, longitude: -74.0060 },
+        { title: "San Francisco", latitude: 37.7749, longitude: -122.4194 }
+      ];
+
+
+      // Create polygon series for default countries
+      var polygonSeries = chart.series.push(new am4maps.MapPolygonSeries());
+      polygonSeries.useGeodata = true;
+
+      // Style default countries
+      var polygonTemplate = polygonSeries.mapPolygons.template;
+      polygonTemplate.tooltipText = "{name}";
+      polygonTemplate.fill = am4core.color("#74B266");
+
+      // 🔁 Suburb Maps: Rename countries
+      polygonSeries.data = [
+        { id: "CA", name: "Canada", fill: am4core.color("#0077FF") },
+        { id: "NG", name: "Nigeria", fill: am4core.color("#FF9900") },
+        { id: "JP", name: "Japan", fill: am4core.color("#00CC99") },
+        { id: "GL", name: "Greenland", fill: am4core.color("#9933FF") }
+      ];
+
+      function renameCountry() {
+        const code = document.getElementById("country").value.toUpperCase();
+        const newName = document.getElementById("newName").value;
+
+        chart.series.each(function(series) {
+          if (series instanceof am4maps.MapPolygonSeries) {
+            series.mapPolygons.each(function(polygon) {
+              if (polygon.dataItem.dataContext.id === code) {
+                polygon.dataItem.dataContext.name = newName;
+                polygon.tooltipText = newName;
+              }
+            });
+          }
+        });
+      }
+
+      var customTemplate = customSeries.mapPolygons.template;
+      customTemplate.tooltipText = "{name}";
+      customTemplate.fill = am4core.color("#3366CC");
+
+      // Optional: Add click logic
+      customTemplate.events.on("hit", function(ev) {
+        if (ev.target.dataItem.dataContext.id === "ON") {
+          alert("Launching Ontario onboarding module!");
+          // You can replace this with launchOntarioModule();
+          
+        }
+      });
+    });
+
+  </script>
+</body>
+</html>
